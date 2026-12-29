@@ -1,0 +1,5 @@
+group,outcome,n_base,share
+AI,job_creation,273,0.27807001610720594
+AI,job_destruction,269,0.34294081595594816
+Other,job_creation,396,0.14527279876503638
+Other,job_destruction,396,0.0477754792758919

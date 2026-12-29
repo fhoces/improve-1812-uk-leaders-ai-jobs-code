@@ -1,0 +1,4 @@
+file	public address	date	sha256
+test/fake/survey.csv	none: made-up file written by test/make_fake.py (seed 20261229), not data of the authors	2026-12-29	cfd6cc8c9416ed53cde04072091544c7142bbcca53ca3410bcdd0b28d392875c
+test/fake/ons_targets.csv	none: made-up file written by test/make_fake.py (seed 20261229), not data of the authors	2026-12-29	7c51bc714ff73a8b142ff420a4c52e071f4875d998f16800b8d2cf134d8148dc
+survey.csv (real)	not public: Investment in Work Technology Survey 2018 (CIPD, run by YouGov), held by the authors; no deposit found	2026-12-29	none

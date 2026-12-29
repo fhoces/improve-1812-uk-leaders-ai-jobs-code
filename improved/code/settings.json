@@ -1,0 +1,55 @@
+{
+  "_about": "Every open choice of the computation, with its place in the paper (Hunt, Sarkar and Warhurst 2022, accepted manuscript). Column names are ours: the questionnaire is not public. Map them to the real export before use.",
+
+  "columns": {
+    "id": "id",
+    "weight": "weight",
+    "size_band": "size_band",
+    "sector": "sector",
+    "tech_options": ["tech_1", "tech_2", "tech_3", "tech_4", "tech_5", "tech_6", "tech_7", "tech_8", "tech_9", "tech_10", "tech_11"],
+    "jobs_created": "jobs_created",
+    "jobs_eliminated": "jobs_eliminated",
+    "jobs_overall": "jobs_overall",
+    "controls": ["size_band", "org_age", "revenue", "industry", "sector", "female_share", "older_share", "skills", "computer_use"]
+  },
+
+  "ai_options": ["tech_1", "tech_2"],
+  "_ai_options": "Section 3.2, pages 5 and 6: the two AI response categories (physical task; cognitive/non-physical task).",
+  "other_tech_options": ["tech_3", "tech_4", "tech_5", "tech_6", "tech_7", "tech_8", "tech_9"],
+  "other_option": "tech_10",
+  "none_option": "tech_11",
+
+  "C1_other_option_counts_as_technology": true,
+  "_C1": "Section 3.2, page 5: the list includes options for 'other' and 'none'. Not stated whether 'other' alone puts a record in the base.",
+
+  "codes": {
+    "yes": 1, "no": 2, "dont_know": 3,
+    "overall_more": 1, "overall_fewer": 2, "overall_same": 3, "overall_dont_know": 4
+  },
+
+  "C2_dont_know_out_of_base": true,
+  "_C2": "Figure 1 (page 6) and Table 2 (page 9) bases exclude item non-response ('Don't know'); Table 1's base line (page 7) is silent.",
+
+  "C3_weighted": true,
+  "_C3": "Section 3.1, page 5: the sample was weighted (post-stratification on size and sector, 2017 ONS figures).",
+
+  "C4_weight_source": "file",
+  "_C4": "'file' uses the weight column as delivered; 'rebuild' post-stratifies on size_band x sector cells from a targets file (code/run_all.py --targets). The cells are not given in the paper.",
+
+  "C5_net_both_dont_know": "drop",
+  "_C5": "Page 6 defines net classes; a record with both yes and overall don't know or blank is not covered. 'drop' leaves it out; 'no_change' counts it as no change.",
+
+  "C6_logit_weighted": true,
+  "_C6": "Table 2 (page 9) does not say whether the logits are weighted. Weighted pseudo-likelihood with robust standard errors by default.",
+
+  "C6b_small_sample_factor": true,
+  "_C6b": "Robust variance times n/(n-1), as Stata does for logit with probability weights. Not stated in the paper.",
+
+  "C7_control_dont_know": "own_category",
+  "_C7": "Controls listed on page 8; their categories are in Table A2 (not seen). 'own_category' keeps don't know as a category; 'listwise' drops the record.",
+  "control_dont_know_code": 9,
+
+  "C8_percent_digits": 0,
+  "_C8": "Percents to whole numbers, as printed on page 7; marginal effects in percentage points to one decimal, as on page 8.",
+  "C8_me_digits": 1
+}

@@ -1,0 +1,11 @@
+switch	value	where in the paper and why
+C1_other_option_counts_as_technology	true	Section 3.2, page 5: the list includes options for 'other' and 'none'. Not stated whether 'other' alone puts a record in the base.
+C2_dont_know_out_of_base	true	Figure 1 (page 6) and Table 2 (page 9) bases exclude item non-response ('Don't know'); Table 1's base line (page 7) is silent.
+C3_weighted	true	Section 3.1, page 5: the sample was weighted (post-stratification on size and sector, 2017 ONS figures).
+C4_weight_source	"file"	'file' uses the weight column as delivered; 'rebuild' post-stratifies on size_band x sector cells from a targets file (code/run_all.py --targets). The cells are not given in the paper.
+C5_net_both_dont_know	"drop"	Page 6 defines net classes; a record with both yes and overall don't know or blank is not covered. 'drop' leaves it out; 'no_change' counts it as no change.
+C6_logit_weighted	true	Table 2 (page 9) does not say whether the logits are weighted. Weighted pseudo-likelihood with robust standard errors by default.
+C6b_small_sample_factor	true	Robust variance times n/(n-1), as Stata does for logit with probability weights. Not stated in the paper.
+C7_control_dont_know	"own_category"	Controls listed on page 8; their categories are in Table A2 (not seen). 'own_category' keeps don't know as a category; 'listwise' drops the record.
+C8_percent_digits	0	Percents to whole numbers, as printed on page 7; marginal effects in percentage points to one decimal, as on page 8.
+C8_me_digits	1	Percents to whole numbers, as printed on page 7; marginal effects in percentage points to one decimal, as on page 8.

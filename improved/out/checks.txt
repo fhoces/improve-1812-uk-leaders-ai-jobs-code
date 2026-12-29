@@ -1,0 +1,11 @@
+result	check	value	against
+PASSED	AI and Other groups do not overlap and cover the technology base	708	708
+PASSED	net classes of AI sum to 1	1.0	1.0
+PASSED	net classes of Other sum to 1	1.0	1.0
+PASSED	base of AI/job_creation not above group size	273	287
+PASSED	base of AI/job_destruction not above group size	269	287
+PASSED	base of Other/job_creation not above group size	396	421
+PASSED	base of Other/job_destruction not above group size	396	421
+PASSED	weights positive	0.148999	0.0
+PASSED	logit sample of job_destruction equals Table 1 base of both groups	665	665
+PASSED	logit sample of job_creation equals Table 1 base of both groups	669	669

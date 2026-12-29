@@ -1,0 +1,85 @@
+Frozen note, study 1812, "Measuring the impact of AI on jobs at the organization level: Lessons from a survey of UK business leaders"
+(Hunt, Sarkar and Warhurst, Research Policy 51(2), 104425, 2022). Version read: the authors' accepted manuscript on WRAP
+(wrap.warwick.ac.uk/159966), 12 pages. Its Tables 1 and 2 are placeholders ("about here"); the numbers used below are those printed in the text.
+Written before any code ran. Clock (from the command date): Tue Dec 29 09:52:45 PST 2026
+
+ROUTE. Route 3 of the round note of 28 December: the survey answers (Investment in Work Technology Survey, CIPD and the authors, run by
+YouGov in 2018, 759 eligible responses) are private. Code of ours, from the paper's described steps to the headline, run only on made-up
+files. Level sought: 4, mark "our code, never run on the authors' data". No real input exists, so no number of ours can be set against a target.
+
+GATE (328 and 64/4640). The headline is a weighted share, but it is not a plain share: it needs the AI / other-technology grouping from a
+multi-response question, a base restricted to organisations introducing technology, a treatment of "don't know", the post-stratification
+weight, and (side outputs) the net-change classes and two logistic regressions with controls. Each step is described in sections 3.1 to 3.3.
+As for 3468 and 1475 (survey shares with stated steps and open choices), the build goes on.
+
+SEARCH (29 December 2026, 9 requests): tools/datacite_search.py on row 1812 (0 candidates); gh search repos "Investment in Work Technology
+Survey" (0) and "AI jobs organisation survey UK business leaders" (0); Crossref record of 10.1016/j.respol.2021.104425 (no relation, no data
+link); WRAP landing page (manuscript only); web search for the survey title with CIPD and YouGov (CIPD report "People and machines: from hype
+to reality", 2019, and its technical report: both PDF addresses answer 404 to the script); web search for a UK Data Service deposit (none
+found); UK Data Service catalogue (page built by script only, not readable here). Nothing posted. For the browser: the CIPD technical report
+(cipd.org ... people-and-machines-technical-report_tcm18-57190.pdf), the UK Data Service catalogue searched by title, and the journal
+article's supplementary appendix (Tables A1 to A3) at doi.org/10.1016/j.respol.2021.104425.
+
+MAIN NUMBER (headline). Paper section 3.3, page 7, citing Table 1: among organisations that introduced technology in the previous five
+years, those introducing AI (with or without other technologies) reported job creation 46% and job destruction 44%; those introducing other
+technology but no AI 11% and 11%. Main output: the pair 46 / 44 for the AI group; the 11 / 11 of the other group is part of the same paragraph.
+SIDE OUTPUTS (same paragraph and page 8): net creation 22% and net destruction 22% (AI group); 9% and 4% (other group). Binary logits
+(Table 2, models 1 and 2, page 8): average marginal effect of AI_dummy 28.4 percentage points on job creation and 26.6 on job destruction.
+Not built: the multinomial logit (Table 2, models 3 and 4) and the bivariate probit (Table A3, not seen); named in the report.
+
+MATCH RULE (frozen in these words; it cannot be applied here because the code never runs on the authors' data): within 4 percent in levels and
+the same direction; AND, when the number has one or two digits or the band would also pass a wrong variant or "no effect", it must round to the
+printed digits. Both conditions hold together. A side number that misses while the main output matches keeps the level.
+
+STEPS (as the paper describes them, sections 3.1 and 3.2):
+ 1. One record per responding business leader (one per organisation), the 759 eligible responses.
+ 2. Technology question (multi-response, previous five years, options include "other" and "none"). AI group: ticked either of the two AI
+    options ("Introduced AI, robotic or automated equipment to undertake a physical task"; "... software to undertake a cognitive/non-physical
+    task"), with or without other options. Other group: ticked at least one non-AI technology option and neither AI option. Neither: out of the base.
+ 3. Job questions, asked of those who introduced any new technology: created any jobs (yes / no / don't know); eliminated or replaced any jobs
+    (yes / no / don't know); where both yes: overall more / fewer / about the same (/ don't know).
+ 4. Shares by group, weighted by the post-stratification weight (size and sector, 2017 ONS business population estimates).
+ 5. Net classes (page 6): destruction only, or both with overall fewer -> net destruction; creation only, or both with overall more -> net
+    creation; neither, or both with about the same -> no change.
+ 6. Logits: job creation dummy (and separately job destruction dummy) on AI_dummy and controls: organisation size, age, gross revenue,
+    industry, sector, gender composition, age composition, skill composition (four categories, page 8), use of computers and handheld devices.
+    Average marginal effect of AI_dummy as a discrete change 0 -> 1, delta-method standard error.
+
+OPEN CHOICES (each a named switch in code/settings.json; default first, with reason):
+ C1 "other" option of the technology question counts as a non-AI technology: yes (it is an introduced new technology; "none" is not).
+ C2 "don't know" on the creation or destruction question: left out of that share's base (Figure 1 and Table 2 say "bases exclude item
+    non-response ('Don't know')"; Table 1's base line is silent, as the census score notes). Alternative: kept in the base as not yes.
+ C3 Weighted shares: yes, with the weight as delivered in the survey file (section 3.1 says the sample was weighted). Alternative: unweighted.
+ C4 Weight source: the weight column of the file (default). Alternative: rebuild it by post-stratification on size band x sector cells from a
+    targets file the user supplies (2017 ONS business population estimates); the paper does not give the cells, so the bands are a switch.
+ C5 Net classes: a record with both yes and overall "don't know" or blank is left out of the net base (not stated). Alternative: "no change".
+    A record with "don't know" on creation or destruction is left out of the net base (consistent with C2).
+ C6 Logit weights: weighted (pseudo-likelihood with the survey weight, robust sandwich standard errors), as the shares are weighted. Not stated.
+    Alternative: unweighted.
+ C7 Controls coded as categorical dummies, one category left out each; their categories come from the file (Table A2, not seen). Records with
+    "don't know" on a control (revenue, for example) kept as their own category (not stated; Stata listwise deletion is the alternative switch).
+ C8 Percent shown to whole numbers (as printed); marginal effects in percentage points to one decimal.
+
+MADE-UP FILES. One CSV like a survey export: 759 rows in respondent order, an id column, the weight, the controls, the technology options as
+0/1 columns, the three job questions as codes with blanks where not asked. Column names are ours (the questionnaire is not public); a map in
+settings.json links them to the steps. The generator uses no printed number of the paper; its probabilities are invented.
+
+TESTS THAT MUST FAIL WHEN AN ERROR IS PLANTED (test/plant_errors.py, each a changed copy of the code):
+ P1 wrong filter: AI group from the cognitive AI option only.
+ P2 wrong filter: other group not excluding AI adopters.
+ P3 wrong weight: unweighted shares while C3 says weighted.
+ P4 wrong base: "don't know" kept in the denominator while C2 says out.
+ P5 wrong aggregation: net classes with "both, overall fewer" sent to net creation.
+ P6 wrong merge/key: weights matched to the wrong respondent (weight column shifted by one row).
+Tests: a tiny hand-computed file (shares, net classes, base counts worked by hand in test/), invariants on the 759-row file, and the hand-written
+weighted marginal effect equal to statsmodels' at unit weights.
+
+ALREADY SEEN: the printed numbers above (text of pages 6 to 8). No result of ours exists.
+
+ADDED AFTER THE FIRST RUN ON MADE-UP FILES (Tue Dec 29 09:57:09 PST 2026), nothing above changed:
+ - SEARCH count: the search made 12 requests, not 9 (the CIPD PDF was tried at three addresses). Over the limit of 10 by two.
+ - P7 as first planted (cells by size band only) failed through a crash of the changed copy, not a wrong value; it was replaced by a
+   swap of the size band and sector keys when targets are matched to cells, which fails on the hand-computed weights. Added P8 (marginal
+   effect at the means instead of the average marginal effect). 8 of 8 caught.
+ - Table 2 model numbers: model 1 is read as job destruction and model 2 as job creation, the order of equation (1) and the text (page 8);
+   the paper's placeholder does not show the table. Labels only, no number depends on it.

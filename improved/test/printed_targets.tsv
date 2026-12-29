@@ -1,0 +1,11 @@
+key	printed	where	main
+AI/job_creation	46	page 7, text on Table 1	yes
+AI/job_destruction	44	page 7, text on Table 1	yes
+Other/job_creation	11	page 7, text on Table 1	no
+Other/job_destruction	11	page 7, text on Table 1	no
+AI/creation	22	page 7, net change	no
+AI/destruction	22	page 7, net change	no
+Other/creation	9	page 7, net change	no
+Other/destruction	4	page 7, net change	no
+job_creation	28.4	page 8, Table 2 model with job creation, marginal effect in points	no
+job_destruction	26.6	page 8, Table 2 model with job destruction, marginal effect in points	no

@@ -1,0 +1,29 @@
+{
+ "n_records": 759,
+ "table1_percent": {
+  "AI/job_creation": 28.0,
+  "AI/job_destruction": 34.0,
+  "Other/job_creation": 15.0,
+  "Other/job_destruction": 5.0
+ },
+ "net_percent": {
+  "AI/creation": 21.0,
+  "AI/destruction": 25.0,
+  "AI/no_change": 54.0,
+  "Other/creation": 14.0,
+  "Other/destruction": 5.0,
+  "Other/no_change": 81.0
+ },
+ "logit_ame_pp": {
+  "job_destruction": {
+   "ame": 28.2,
+   "se": 3.8,
+   "n": 665
+  },
+  "job_creation": {
+   "ame": 11.2,
+   "se": 4.0,
+   "n": 669
+  }
+ }
+}
