@@ -5,8 +5,8 @@
 | Study | Measuring the impact of AI on jobs at the organization level: Lessons from a survey of UK business leaders |
 | Authors | Wil Hunt, Sudipa Sarkar and Chris Warhurst, 2022 (Research Policy 51(2), 104425) |
 | Version used | The authors' accepted manuscript on the Warwick Research Archive Portal, https://wrap.warwick.ac.uk/159966/ |
-| Census score before | 3 of 7: method described in detail (a survey of 759 business leaders by a survey firm, its questions, weights and calculations are stated); no code or data published |
-| Census score after | 4 of 7: code written from the paper, from the survey answers to the main result, tested on made-up files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail (a survey of 759 business leaders by a survey firm, its questions, weights and calculations are stated); no code or data published |
+| Census score after | 3 of 6: code written from the paper, from the survey answers to the main result, tested on made-up files; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 4.62 dollars at API list prices: 2.35 for the searches, the code and its checks and 2.27 for the second check and this repository |
